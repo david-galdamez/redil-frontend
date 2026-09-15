@@ -40,8 +40,8 @@ export default function TeacherDashboard({
   }, []);
 
   return (
-    <section className="min-h-screen bg-[#F4F6F9] p-4 md:p-8">
-      <div className="mx-auto max-w-6xl space-y-6">
+    <section className="min-h-screen bg-[#F4F6F9]">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 md:py-8">
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-[#003366] md:text-3xl">

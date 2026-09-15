@@ -17,12 +17,14 @@ if (error) Astro.response.status = status;
 ---
 
 <Layout>
-  <div class="min-h-screen bg-[#F4F6F9] p-4 md:p-8">
+  <div class="min-h-screen bg-[#F4F6F9]">
     {
       data ? (
-        <ClassDashboard client:load initialClasses={data} />
+        <div class="mx-auto w-full max-w-7xl px-4 py-6 md:py-8">
+          <ClassDashboard client:load initialClasses={data} />
+        </div>
       ) : (
-        <div class="mx-auto max-w-2xl">
+        <div class="mx-auto max-w-2xl px-4 py-6 md:py-8">
           <ErrorCard title="Error cargando clases" message={error} />
         </div>
       )

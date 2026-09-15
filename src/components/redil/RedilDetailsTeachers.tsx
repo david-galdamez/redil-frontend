@@ -60,7 +60,7 @@ export default function RedilDetailsTeacher({ id, redil }: Props) {
         </div>
 
         <div className="pt-2">
-          <LinkCard label="Link de asistencia:" link={redilLink} />
+          <LinkCard label="Link de registro:" link={redilLink} />
         </div>
 
         <div className="border-t border-gray-50 pt-4">
