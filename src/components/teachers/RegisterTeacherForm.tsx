@@ -1,5 +1,6 @@
 import { useRegisterTeacherForm } from "../../hooks/useRegisterTeacherForm";
 import SelectWrapper from "../ui/SelectWrapper";
+import PasswordInput from "../ui/PasswordInput";
 
 interface Props {
   rediles: RedilListDto[];
@@ -49,9 +50,8 @@ export default function RegisterTeacherForm({ rediles }: Props) {
           <label className="text-sm font-semibold text-gray-700" htmlFor="password">
             Contraseña
           </label>
-          <input
+          <PasswordInput
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 transition-colors focus:border-[#003366] focus:bg-white focus:outline-none"
-            type="password"
             id="password"
             name="password"
             required

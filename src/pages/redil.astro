@@ -3,10 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import RedilList from "../components/redil/RedilList";
 import { getRedilsList } from "../lib/api/redil";
 import ErrorCard from "../components/ui/ErrorCard.astro";
+import { Roles } from "../lib/constants";
 import type { Locals } from "astro";
 
-const token = (Astro.locals as Locals).token;
-const redilList = await getRedilsList(token);
+const locals = Astro.locals as Locals;
+const redilList = await getRedilsList(locals.token);
 
 if (redilList.error) Astro.response.status = redilList.status;
 ---
@@ -30,14 +31,16 @@ if (redilList.error) Astro.response.status = redilList.status;
 
           <RedilList client:load redils={redilList.data ?? []} />
 
-          <div class="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-end">
-            <a
-              href="/redil/register"
-              class="w-full rounded-xl bg-[#003366] px-6 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244] sm:w-fit"
-            >
-              Registrar redil
-            </a>
-          </div>
+          {locals.user?.role === Roles.ADMIN && (
+            <div class="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-end">
+              <a
+                href="/redil/register"
+                class="w-full rounded-xl bg-[#003366] px-6 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244] sm:w-fit"
+              >
+                Registrar redil
+              </a>
+            </div>
+          )}
         </div>
       ) : (
         <div class="mx-auto max-w-2xl px-4 py-6 md:py-8">

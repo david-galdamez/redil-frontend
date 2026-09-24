@@ -1,4 +1,5 @@
 import { useLoginForm } from "../hooks/useLoginForm";
+import PasswordInput from "./ui/PasswordInput";
 
 export default function LoginForm() {
   const { form, loading, errors, handleChange, handleSubmit } = useLoginForm();
@@ -25,9 +26,8 @@ export default function LoginForm() {
         <label className="text-sm font-semibold text-gray-700" htmlFor="password">
           Contraseña
         </label>
-        <input
+        <PasswordInput
           className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 transition-colors focus:border-[#003366] focus:bg-white focus:outline-none"
-          type="password"
           id="password"
           name="password"
           required
