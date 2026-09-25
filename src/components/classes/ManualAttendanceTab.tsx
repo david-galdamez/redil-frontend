@@ -3,13 +3,13 @@ import { useManualAttendance } from "../../hooks/useManualAttendance";
 import Pagination from "../Pagination";
 
 interface Props {
-  redilId: string;
+  classId: string;
   attendanceToken: string;
 }
 
-export default function ManualAttendanceTab({ redilId, attendanceToken }: Props) {
+export default function ManualAttendanceTab({ classId, attendanceToken }: Props) {
   const { students, loading, error, page, setPage, totalPages, search, setSearch } =
-    useStudentsTab(redilId);
+    useStudentsTab(classId);
   const { register, rowState } = useManualAttendance(attendanceToken);
 
   return (

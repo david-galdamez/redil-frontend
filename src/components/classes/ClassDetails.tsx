@@ -89,7 +89,7 @@ export default function ClassDetails({ classDetails }: Props) {
                   {activeTab === Tabs.Details && detailsContent}
                   {activeTab === Tabs.Manual && (
                     <ManualAttendanceTab
-                      redilId={String(classDetails.redilId)}
+                      classId={String(classDetails.classId)}
                       attendanceToken={classDetails.attendanceToken!}
                     />
                   )}
