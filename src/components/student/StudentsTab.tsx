@@ -7,7 +7,7 @@ interface Props {
 
 export default function StudentsTab({ redilId }: Props) {
   const { students, loading, error, page, setPage, totalPages, search, setSearch } =
-    useStudentsTab(redilId);
+    useStudentsTab(redilId, "redil");
 
   if (error)
     return (
