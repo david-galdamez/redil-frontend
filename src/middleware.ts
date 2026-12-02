@@ -2,6 +2,7 @@ import { defineMiddleware } from "astro:middleware";
 import type { Locals } from "astro";
 import { getRoleRute, isPublicRoute } from "./lib/authHelper";
 import { publicRoutes, roleRoutes } from "./lib/authConfig";
+import { Roles } from "./lib/constants";
 import { jwtDecode } from "jwt-decode";
 import type { JwtUser, UserDetailsDto } from "./types/user";
 const API_URL = import.meta.env.PUBLIC_API_URL || "http://localhost:3000";
@@ -57,7 +58,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (rule) {
     if (!user) return redirect("/login");
 
-    if (!rule.roles.includes(user.role)) {
+    if (!rule.roles.includes(user.role as Roles)) {
       return new Response("No Autorizado", { status: 403 });
     }
   }
@@ -67,10 +68,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (user && isLogin) {
-    return user.role === "Admin" ? redirect("/") : redirect("/my-redil");
+    return user.role === Roles.ADMIN ? redirect("/") : redirect("/my-redil");
   }
 
-  if (user && user.role === "Maestro" && pathname === "/") {
+  if (user && user.role === Roles.MAESTRO && pathname === "/") {
     return redirect("/my-redil");
   }
 

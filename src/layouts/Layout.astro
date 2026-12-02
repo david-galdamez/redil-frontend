@@ -6,33 +6,35 @@ import "../styles/navbar.css";
 import type { Locals } from "astro";
 import { isPublicRoute } from "../lib/authHelper";
 import { publicRoutes } from "../lib/authConfig";
+import { Roles } from "../lib/constants";
 
 const user = (Astro.locals as Locals).user;
 const userProfile = (Astro.locals as Locals).userProfile;
-const hasRedil = userProfile?.redilId ?? user?.redil_id;
 const pathname = Astro.url.pathname;
 const isPublic = isPublicRoute(pathname, publicRoutes);
 const isProtectedPage = Boolean(user) && !isPublic;
 
+// El perfil es la fuente de verdad; si aún no se cargó, caemos al JWT.
+const role = userProfile?.role ?? user?.role ?? "";
+const hasRedil = Boolean(userProfile ? userProfile.redilId : user?.redil_id);
+
 const navLinks = [
-  { href: "/", label: "Dashboard", roles: ["Admin"] },
-  { href: "/redil", label: "Rediles", roles: ["Admin"] },
-  { href: "/teacher", label: "Profesores", roles: ["Admin"] },
-  { href: "/class", label: "Clases", roles: ["Admin", "Maestro"] },
-  { href: "/my-redil", label: "Mi Redil", roles: ["Admin", "Maestro"] },
+  { href: "/", label: "Dashboard", roles: [Roles.ADMIN] },
+  { href: "/redil", label: "Rediles", roles: [Roles.ADMIN, Roles.MAESTRO] },
+  { href: "/teacher", label: "Profesores", roles: [Roles.ADMIN] },
+  { href: "/class", label: "Clases", roles: [Roles.ADMIN, Roles.MAESTRO], requiresRedil: true },
+  {
+    href: "/my-redil",
+    label: "Mi Redil",
+    roles: [Roles.ADMIN, Roles.MAESTRO],
+    requiresRedil: true,
+  },
 ];
 
-const visibleLinks = navLinks.filter((item) => {
-  if (item.roles.includes("Maestro") && !hasRedil) {
-    return false;
-  }
-
-  if (user) {
-    return item.roles.includes(user.role);
-  }
-
-  return false;
-});
+// Se muestra si el rol coincide y, para los enlaces que lo exigen, si hay redil asignada.
+const visibleLinks = navLinks.filter(
+  (item) => item.roles.includes(role as Roles) && (!item.requiresRedil || hasRedil)
+);
 ---
 
 <!doctype html>

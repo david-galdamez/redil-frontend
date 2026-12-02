@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useDebounce } from "./useDebounce";
-import type { StudentListDto } from "../types/students";
+import type { ClassStudentDto } from "../types/students";
 import { apiClient } from "../lib/api/client";
 
-export function useStudentsTab(redilId: string) {
-  const [students, setStudents] = useState<StudentListDto[]>([]);
+export function useStudentsTab(id: string, scope: "class" | "redil" = "class") {
+  const [students, setStudents] = useState<ClassStudentDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -25,8 +25,10 @@ export function useStudentsTab(redilId: string) {
         const params = new URLSearchParams({ page: String(page) });
         if (debouncedSearch) params.set("search", debouncedSearch);
 
-        const result = await apiClient.get<PaginatedResponse<StudentListDto[]>>(
-          `api/student/redil/${redilId}?${params}`
+        const endpoint = scope === "redil" ? `api/student/redil/${id}` : `api/class/${id}/students`;
+
+        const result = await apiClient.get<PaginatedResponse<ClassStudentDto[]>>(
+          `${endpoint}?${params}`
         );
 
         if (result.error || result.data === null) {
@@ -44,7 +46,7 @@ export function useStudentsTab(redilId: string) {
     };
 
     fetchStudents();
-  }, [redilId, page, debouncedSearch]);
+  }, [id, scope, page, debouncedSearch]);
 
   return { students, loading, error, page, setPage, totalPages, search, setSearch };
 }

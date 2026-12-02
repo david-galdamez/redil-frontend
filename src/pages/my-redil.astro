@@ -43,18 +43,18 @@ if (redilDetails?.error) Astro.response.status = redilDetails.status;
 ---
 
 <Layout>
-  <div class="min-h-screen bg-[#F4F6F9] p-4 md:p-8">
+  <div class="min-h-screen bg-[#F4F6F9]">
     {
       !redilId ? (
-        <div class="mx-auto mt-8 max-w-2xl">
+        <div class="mx-auto max-w-2xl px-4 py-6 md:py-8">
           <ErrorCard message="No tienes un redil asignado para ver esta página." status={403} />
         </div>
       ) : redilDetails?.data ? (
-        <div class="w-full">
+        <div class="mx-auto w-full max-w-7xl px-4 py-6 md:py-8">
           <RedilDetailsTeachers client:only="react" id={redilId} redil={redilDetails.data} />
         </div>
       ) : (
-        <div class="mx-auto mt-8 max-w-2xl">
+        <div class="mx-auto max-w-2xl px-4 py-6 md:py-8">
           <ErrorCard message={redilDetails?.error} status={redilDetails?.status} />
         </div>
       )

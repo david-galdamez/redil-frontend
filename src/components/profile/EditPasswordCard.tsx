@@ -1,4 +1,5 @@
 import { usePasswordForm } from "../../hooks/usePasswordForm";
+import PasswordInput from "../ui/PasswordInput";
 
 export default function EditPasswordCard() {
   const { editing, setEditing, form, errors, loading, handleChange, handleCancel, handleSubmit } =
@@ -56,14 +57,13 @@ export default function EditPasswordCard() {
       {fields.map(({ name, label, placeholder, autoComplete }) => (
         <div className="flex flex-col gap-1.5" key={name}>
           <label className="text-sm font-semibold text-gray-700">{label}</label>
-          <input
+          <PasswordInput
             className={
               editing
                 ? "w-full rounded-xl border-2 border-[#003366] bg-white px-4 py-2.5 text-sm text-gray-800 shadow-sm transition-colors focus:outline-none"
                 : "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 transition-colors focus:border-[#003366] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-75"
             }
             name={name}
-            type="password"
             value={form[name as keyof typeof form]}
             onChange={handleChange}
             disabled={!editing}

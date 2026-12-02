@@ -1,6 +1,7 @@
 import { useTeacherForm } from "../../hooks/useTeacherForm";
 import { useTeacherPasswordForm } from "../../hooks/useTeacherPasswordForm";
 import SelectWrapper from "../ui/SelectWrapper";
+import PasswordInput from "../ui/PasswordInput";
 
 function inputClass(editing: boolean) {
   return editing
@@ -197,14 +198,13 @@ export default function TeacherDetails({ id, teacher, redils }: Props) {
 
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-semibold text-gray-700">Nueva contraseña</label>
-          <input
+          <PasswordInput
             className={
               pwEditing
                 ? "w-full rounded-xl border-2 border-[#003366] bg-white px-4 py-2.5 text-sm text-gray-800 shadow-sm transition-colors focus:outline-none"
                 : "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 transition-colors focus:border-[#003366] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-75"
             }
             name="newPassword"
-            type="password"
             value={pwForm.newPassword}
             onChange={pwHandleChange}
             disabled={!pwEditing}

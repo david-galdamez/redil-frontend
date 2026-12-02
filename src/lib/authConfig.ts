@@ -1,32 +1,34 @@
+import { Roles } from "./constants";
+
 export const publicRoutes = [/^\/login$/, /^\/redil\/student\/[^/]+$/, /^\/assist\/[^/]+$/];
 
 export const roleRoutes = [
   {
     pattern: /^\/redil\/register$/,
-    roles: ["Admin"],
+    roles: [Roles.ADMIN],
   },
   {
     pattern: /^\/redil\/[^/]+$/,
-    roles: ["Admin"],
+    roles: [Roles.ADMIN, Roles.MAESTRO],
   },
   {
     pattern: /^\/redil$/,
-    roles: ["Admin"],
+    roles: [Roles.ADMIN, Roles.MAESTRO],
   },
   {
     pattern: /^\/teacher(\/.*)?$/,
-    roles: ["Admin"],
+    roles: [Roles.ADMIN],
   },
   {
     pattern: /^\/class(\/.*)?$/,
-    roles: ["Admin", "Maestro"],
+    roles: [Roles.ADMIN, Roles.MAESTRO],
   },
   {
     pattern: /^\/profile(\/.*)?$/,
-    roles: ["Admin", "Maestro"],
+    roles: [Roles.ADMIN, Roles.MAESTRO],
   },
   {
     pattern: /^\/my-redil(\/.*)?$/,
-    roles: ["Admin", "Maestro"],
+    roles: [Roles.ADMIN, Roles.MAESTRO],
   },
 ];

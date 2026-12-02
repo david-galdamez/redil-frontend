@@ -8,9 +8,9 @@ import ErrorCard from "../../components/ui/ErrorCard.astro";
 export const prerender = false;
 
 const { id } = Astro.params;
-const token = (Astro.locals as Locals).token;
+const locals = Astro.locals as Locals;
 
-const redil = await getRedilDetails(id!, token);
+const redil = await getRedilDetails(id!, locals.token);
 if (redil.status === 404) return Astro.redirect("/not-found");
 if (redil.error) Astro.response.status = redil.status;
 ---
@@ -21,7 +21,12 @@ if (redil.error) Astro.response.status = redil.status;
       {
         redil?.data ? (
           <div class="w-full">
-            <RedilDetails client:only="react" id={id ?? ""} redil={redil.data} />
+            <RedilDetails
+              client:only="react"
+              id={id ?? ""}
+              redil={redil.data}
+              userProfile={locals.userProfile!}
+            />
           </div>
         ) : (
           <div class="mx-auto max-w-2xl">

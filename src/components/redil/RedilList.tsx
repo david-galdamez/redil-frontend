@@ -13,7 +13,7 @@ export default function RedilList({ redils }: Props) {
     <div className="space-y-6">
       <div className="relative">
         <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 shadow-sm transition-colors focus:border-[#003366] focus:bg-white focus:outline-none"
+          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-sm transition-colors focus:border-[#003366] focus:outline-none"
           type="search"
           placeholder="Buscar redil por nombre..."
           value={search}
@@ -57,8 +57,8 @@ export default function RedilList({ redils }: Props) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 py-12 text-center">
-          <p className="text-sm font-medium text-gray-500">
+        <div className="rounded-2xl border border-dashed border-gray-200 bg-white py-8 text-center">
+          <p className="text-sm text-gray-500">
             {search ? `No se encontraron rediles con "${search}"` : "No hay rediles registradas"}
           </p>
         </div>

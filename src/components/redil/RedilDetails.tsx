@@ -1,4 +1,6 @@
 import { useRedilForm } from "../../hooks/useRedilForm";
+import { Roles } from "../../lib/constants";
+import type { UserDetailsDto } from "../../types/user";
 import StudentsTab from "../student/StudentsTab";
 import LinkCard from "../ui/LinkCard";
 import RedilTabs from "./RedilTabs";
@@ -7,6 +9,7 @@ import TeachersTab from "./TeachersTab";
 interface Props {
   id: string;
   redil: RedilDetailsDto;
+  userProfile?: UserDetailsDto;
 }
 
 enum Tabs {
@@ -20,7 +23,7 @@ function inputClass(editing: boolean) {
     : "w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#003366] focus:bg-white transition-colors text-gray-800 disabled:opacity-75 disabled:cursor-not-allowed";
 }
 
-export default function RedilDetails({ id, redil }: Props) {
+export default function RedilDetails({ id, redil, userProfile }: Props) {
   const { editing, setEditing, form, errors, loading, handleChange, handleCancel, handleSubmit } =
     useRedilForm(id, redil);
 
@@ -104,7 +107,12 @@ export default function RedilDetails({ id, redil }: Props) {
         </div>
 
         <div className="pt-2">
-          <LinkCard label="Link de registro:" link={redilLink} />
+          <LinkCard
+            label="Link de registro:"
+            link={redilLink}
+            showQrCode
+            qrFileName={`qr-redil-${redil.redilCode}`}
+          />
         </div>
 
         {errors.general && (
@@ -128,32 +136,34 @@ export default function RedilDetails({ id, redil }: Props) {
           />
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-4">
-          {!editing ? (
-            <button
-              className="rounded-xl bg-[#003366] px-6 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244]"
-              onClick={() => setEditing(true)}
-            >
-              Editar redil
-            </button>
-          ) : (
-            <>
+        {userProfile?.role === Roles.ADMIN && (
+          <div className="flex flex-wrap gap-3 pt-4">
+            {!editing ? (
               <button
-                className="rounded-xl bg-[#003366] px-6 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244] disabled:opacity-50"
-                onClick={handleSubmit}
-                disabled={loading}
+                className="rounded-xl bg-[#003366] px-6 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244]"
+                onClick={() => setEditing(true)}
               >
-                {loading ? "Guardando..." : "Guardar cambios"}
+                Editar redil
               </button>
-              <button
-                className="rounded-xl border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
-                onClick={handleCancel}
-              >
-                Cancelar
-              </button>
-            </>
-          )}
-        </div>
+            ) : (
+              <>
+                <button
+                  className="rounded-xl bg-[#003366] px-6 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#002244] disabled:opacity-50"
+                  onClick={handleSubmit}
+                  disabled={loading}
+                >
+                  {loading ? "Guardando..." : "Guardar cambios"}
+                </button>
+                <button
+                  className="rounded-xl border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+                  onClick={handleCancel}
+                >
+                  Cancelar
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
