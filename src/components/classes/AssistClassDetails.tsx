@@ -51,9 +51,16 @@ export default function AssistClassDetails({ assistClass, attendanceToken, phone
               id="attended"
               checked={form.attended}
               onChange={handleChange}
+              aria-invalid={!!errors.attended}
+              aria-describedby={errors.attended ? "attended-error" : undefined}
             />
             Confirmo mi asistencia a la clase
           </label>
+          {errors.attended && (
+            <p id="attended-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+              {errors.attended}
+            </p>
+          )}
         </div>
 
         {errors.general && (

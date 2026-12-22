@@ -5,7 +5,7 @@ import { apiClient, type Error } from "../lib/api/client";
 export function useAssistForm(attendanceToken: string) {
   const [form, setForm] = useState({ phone: "", attended: false });
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState({ phone: "", general: "" });
+  const [errors, setErrors] = useState({ phone: "", attended: "", general: "" });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -13,14 +13,24 @@ export function useAssistForm(attendanceToken: string) {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const setPhone = (phone: string) => setForm((prev) => ({ ...prev, phone }));
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrors({ phone: "", attended: "", general: "" });
+
+    if (!form.attended) {
+      setErrors((prev) => ({
+        ...prev,
+        attended: "Marca la casilla para confirmar tu asistencia.",
+      }));
+      return;
+    }
+
     setLoading(true);
-    setErrors({ phone: "", general: "" });
     try {
       const result = await apiClient.post<string>(
         `api/class/assist/register/${attendanceToken}`,
