@@ -1,16 +1,13 @@
 import { formatDateReadable } from "../../lib/formatDate";
 import { useAssistForm } from "../../hooks/useAssistForm";
-import PhoneAutocomplete from "../ui/PhoneAutocomplete";
 
 interface Props {
   assistClass: AssisClassDetailDto;
   attendanceToken: string;
-  phones: string[];
 }
 
-export default function AssistClassDetails({ assistClass, attendanceToken, phones }: Props) {
-  const { form, loading, errors, handleChange, handleSubmit, setPhone } =
-    useAssistForm(attendanceToken);
+export default function AssistClassDetails({ assistClass, attendanceToken }: Props) {
+  const { form, loading, errors, handleChange, handleSubmit } = useAssistForm(attendanceToken);
 
   return (
     <section className="space-y-6">
@@ -31,13 +28,23 @@ export default function AssistClassDetails({ assistClass, attendanceToken, phone
         className="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
         onSubmit={handleSubmit}
       >
-        <PhoneAutocomplete
-          value={form.phone}
-          phones={phones}
-          onChange={(val) => setPhone(val)}
-          onSelect={setPhone}
-          error={errors.phone}
-        />
+        <div className="flex w-full flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-700" htmlFor="phone">
+            Teléfono
+          </label>
+          <input
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 transition-colors focus:border-[#003366] focus:bg-white focus:outline-none"
+            type="tel"
+            name="phone"
+            id="phone"
+            required
+            autoComplete="off"
+            placeholder="Ej. 76543210"
+            value={form.phone}
+            onChange={handleChange}
+          />
+          {errors.phone && <p className="mt-1 text-xs font-medium text-red-600">{errors.phone}</p>}
+        </div>
 
         <div className="pt-2">
           <label

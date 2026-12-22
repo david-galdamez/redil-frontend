@@ -1,11 +1,36 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "@pheralb/toast";
 import { apiClient, type Error } from "../lib/api/client";
+
+const PHONE_KEY = "assist_phone";
+
+// localStorage may be unavailable (e.g. in private mode)
+function getSavedPhone() {
+  try {
+    return localStorage.getItem(PHONE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function savePhone(phone: string) {
+  try {
+    localStorage.setItem(PHONE_KEY, phone);
+  } catch {
+    // Without storage, the student types the phone every time
+  }
+}
 
 export function useAssistForm(attendanceToken: string) {
   const [form, setForm] = useState({ phone: "", attended: false });
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({ phone: "", attended: "", general: "" });
+
+  // Read after mount because the form is rendered on the server first
+  useEffect(() => {
+    const phone = getSavedPhone();
+    if (phone) setForm((prev) => (prev.phone ? prev : { ...prev, phone }));
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -15,8 +40,6 @@ export function useAssistForm(attendanceToken: string) {
     }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
-
-  const setPhone = (phone: string) => setForm((prev) => ({ ...prev, phone }));
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -51,6 +74,7 @@ export function useAssistForm(attendanceToken: string) {
         return;
       }
 
+      savePhone(form.phone.trim());
       setForm({ phone: "", attended: false });
       toast.success({ text: "Asistencia registrada con éxito" });
     } catch (err) {
@@ -61,5 +85,5 @@ export function useAssistForm(attendanceToken: string) {
     }
   };
 
-  return { form, loading, errors, handleChange, handleSubmit, setPhone };
+  return { form, loading, errors, handleChange, handleSubmit };
 }
