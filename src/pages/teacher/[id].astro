@@ -12,7 +12,6 @@ const token = (Astro.locals as Locals).token;
 
 const [teacher, redils] = await Promise.all([getTeacherDetails(id!, token), getRedils()]);
 
-if (teacher.status === 404) return Astro.redirect("/not-found");
 if (teacher.error) Astro.response.status = teacher.status;
 ---
 

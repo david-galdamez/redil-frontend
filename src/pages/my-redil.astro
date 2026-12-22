@@ -38,7 +38,6 @@ if (!redilId) {
 
 const redilDetails = redilId ? await getRedilDetails(redilId, token!) : null;
 
-if (redilDetails?.status === 404) return Astro.redirect("/not-found");
 if (redilDetails?.error) Astro.response.status = redilDetails.status;
 ---
 
