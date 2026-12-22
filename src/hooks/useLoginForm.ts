@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { toast } from "@pheralb/toast";
 import { navigate } from "astro:transitions/client";
-import { validatePassword } from "../lib/validatePassword";
 import type { LoginResponse } from "../types/auth";
 import { apiClient } from "../lib/api/client";
 
@@ -29,15 +28,6 @@ export function useLoginForm() {
     setErrors(initialErrors);
 
     try {
-      if (!validatePassword(form.password)) {
-        setErrors((prev) => ({
-          ...prev,
-          password:
-            "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número",
-        }));
-        return;
-      }
-
       const result = await apiClient.post<LoginResponse>("api/auth/login", form);
 
       if (result.errors) {
