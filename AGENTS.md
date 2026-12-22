@@ -58,7 +58,7 @@ const result = await getClassDetails(id!, token);
 if (result.error) Astro.response.status = result.status;
 ```
 
-Render the island when there is `data` and `ErrorCard` otherwise. Do not redirect to `/not-found`: that route does not exist, although some signed-in pages still do it.
+Render the island when there is `data` and `ErrorCard` otherwise. Do not redirect to `/not-found`: that route does not exist.
 
 - A new route requires a session by default. If it is public, add it to `publicRoutes`; if it depends on the role, to `roleRoutes`. Rules are evaluated in order and the first match wins.
 - The middleware decodes the JWT without verifying its signature: real authorization happens in the API.
