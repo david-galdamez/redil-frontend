@@ -10,8 +10,12 @@ export const prerender = false;
 const { assistToken } = Astro.params;
 
 const assistDetails = await getRedilAssistInfo(assistToken!);
-if (assistDetails.status === 404) return Astro.redirect("/not-found");
 if (assistDetails.error) Astro.response.status = assistDetails.status;
+
+const errorMessage =
+  assistDetails.status === 404
+    ? "Este enlace de asistencia no es válido. Pide a tu maestro el enlace o el código QR de la clase."
+    : assistDetails.error;
 ---
 
 <Layout>
@@ -29,7 +33,7 @@ if (assistDetails.error) Astro.response.status = assistDetails.status;
           </div>
         ) : (
           <div class="mx-auto max-w-2xl">
-            <ErrorCard message={assistDetails.error} status={assistDetails.status} />
+            <ErrorCard message={errorMessage} status={assistDetails.status} />
           </div>
         )
       }
