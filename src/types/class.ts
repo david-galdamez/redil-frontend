@@ -34,5 +34,4 @@ interface AssisClassDetailDto {
   redilName: string;
   classDescription: string;
   classDate: string;
-  phones: string[];
 }
