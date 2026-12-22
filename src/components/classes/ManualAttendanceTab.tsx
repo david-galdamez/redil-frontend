@@ -41,13 +41,12 @@ export default function ManualAttendanceTab({ classId, attendanceToken }: Props)
       ) : (
         <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
           {students.map((s) => {
-            const state = rowState(s.phone);
-            const isLoading = state === "loading";
+            const state = rowState(s.phone, s.attendance);
 
             return (
               <div
                 key={s.id}
-                className="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-gray-50/50"
+                className="flex flex-col gap-3 px-4 py-3 transition-colors hover:bg-gray-50/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-gray-900">{s.name}</p>
@@ -98,23 +97,13 @@ export default function ManualAttendanceTab({ classId, attendanceToken }: Props)
                   {state === "error" && (
                     <span className="text-xs font-medium text-red-600">Error</span>
                   )}
-                  {(state === "idle" || state === "error") && (
-                    <>
-                      <button
-                        onClick={() => register(s.phone, true)}
-                        disabled={isLoading}
-                        className="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-700 disabled:opacity-50"
-                      >
-                        Asistió
-                      </button>
-                      <button
-                        onClick={() => register(s.phone, false)}
-                        disabled={isLoading}
-                        className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
-                      >
-                        No asistió
-                      </button>
-                    </>
+                  {state === "absent" && (
+                    <button
+                      onClick={() => register(s.phone, true)}
+                      className="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-green-700"
+                    >
+                      Marcar asistencia
+                    </button>
                   )}
                   {state === "loading" && (
                     <svg
@@ -138,9 +127,9 @@ export default function ManualAttendanceTab({ classId, attendanceToken }: Props)
                       />
                     </svg>
                   )}
-                  {(state === "attended" || state === "absent") && (
+                  {state === "attended" && (
                     <button
-                      onClick={() => register(s.phone, state === "absent")}
+                      onClick={() => register(s.phone, false)}
                       className="text-xs text-gray-400 underline underline-offset-2 transition-colors hover:text-gray-600"
                     >
                       Corregir
