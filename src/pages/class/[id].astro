@@ -12,7 +12,6 @@ const token = (Astro.locals as Locals).token;
 
 const classDetails = await getClassDetails(id!, token);
 
-if (classDetails.status === 404) return Astro.redirect("/not-found");
 if (classDetails.error) Astro.response.status = classDetails.status;
 ---
 

@@ -12,8 +12,12 @@ const { redilCode } = Astro.params;
 
 const [redils, groups] = await Promise.all([getRedilByCode(redilCode!), getGroups()]);
 
-if (redils.status === 404) return Astro.redirect("/not-found");
 if (redils.error) Astro.response.status = redils.status;
+
+const errorMessage =
+  redils.status === 404
+    ? "Este enlace de inscripción no es válido. Pide a tu maestro el enlace o el código QR del redil."
+    : redils.error;
 ---
 
 <Layout>
@@ -50,7 +54,7 @@ if (redils.error) Astro.response.status = redils.status;
           </div>
         ) : (
           <div class="mx-auto max-w-2xl">
-            <ErrorCard message={redils?.error} status={redils?.status} />
+            <ErrorCard message={errorMessage} status={redils?.status} />
           </div>
         )
       }

@@ -31,7 +31,7 @@ export function useTeacherPasswordForm(teacherId: string) {
         setErrors((prev) => ({
           ...prev,
           newPassword:
-            "La contraseña debe tener al menos 8 caracteres, incluir mayúsculas, minúsculas y números.",
+            "La contraseña debe tener al menos 8 caracteres, incluir mayúsculas, minúsculas, números y caracteres especiales.",
         }));
         setLoading(false);
         return;
